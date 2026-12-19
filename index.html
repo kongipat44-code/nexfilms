@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>NexFilms - Le cinéma à portée de main</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1424;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#17243a;position:sticky;top:0;z-index:5}
+.logo{font-size:28px;font-weight:bold;color:#ff4565}
+.logo span{color:white}
+header p{color:#bbc6d6;font-size:13px}
+input{width:100%;padding:14px;border-radius:9px;border:1px solid #35445b;background:#24334a;color:white;font-size:15px}
+main{padding:18px;max-width:950px;margin:auto}
+.hero{padding:25px;background:linear-gradient(130deg,#812b50,#243e70);border-radius:15px;margin-bottom:25px}
+.hero h1{font-size:27px}
+.hero p{line-height:1.5;color:#e0e4ef}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:8px 0 18px}
+.categories button{white-space:nowrap;padding:11px 15px;border:1px solid #35445b;border-radius:20px;background:#253650;color:white}
+.categories button.active{background:#e93659}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#19283e;border-radius:12px;overflow:hidden}
+.poster{height:165px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:21px;font-weight:bold;background:linear-gradient(135deg,#91405a,#283d70)}
+.poster.p2{background:linear-gradient(135deg,#28645c,#17213e)}
+.poster.p3{background:linear-gradient(135deg,#81572c,#32213f)}
+.poster.p4{background:linear-gradient(135deg,#414f8a,#171c32)}
+.info{padding:12px}
+.info h3{font-size:16px;margin:0 0 8px}
+.info p{font-size:12px;color:#b9c4d4}
+.info button{width:100%;padding:10px;border:0;border-radius:7px;background:#e93659;color:white;font-weight:bold}
+.empty{padding:25px;text-align:center;color:#bbc6d6;grid-column:1/-1}
+footer{text-align:center;padding:25px;color:#aaa;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:210px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEX<span>FILMS</span> 🎬</div>
+<p>Le cinéma à portée de main</p>
+<input id="search" type="search" placeholder="Rechercher un film...">
+</header>
+<main>
+<section class="hero">
+<h1>Bienvenue sur NexFilms !</h1>
+<p>Découvrez le cinéma congolais, africain et international.</p>
+</section>
+<h2>Explorer les catégories</h2>
+<div class="categories">
+<button class="active" data-cat="Tous">Tous</button>
+<button data-cat="Congolais">Congolais 🇨🇩</button>
+<button data-cat="Africains">Africains 🌍</button>
+<button data-cat="Action">Action</button>
+<button data-cat="Comédie">Comédie</button>
+<button data-cat="Romance">Romance</button>
+</div>
+<h2>Notre catalogue</h2>
+<div class="grid" id="films"></div>
+</main>
+<footer>
+<div class="logo">NEX<span>FILMS</span></div>
+<p>Une plateforme de découverte du cinéma.</p>
+<p>© 2026 NexFilms. Tous droits réservés.</p>
+<p>Films publiés avec l'autorisation de leurs ayants droit.</p>
+</footer>
+<script>
+const data=[
+{title:"Histoires de Kinshasa",country:"Congolais",genre:"Drame",year:"2026",style:""},
+{title:"Voyage Africain",country:"Africains",genre:"Aventure",year:"2026",style:"p2"},
+{title:"Mission d'action",country:"International",genre:"Action",year:"2026",style:"p3"},
+{title:"Une histoire d'amour",country:"Africains",genre:"Romance",year:"2026",style:"p4"}
+];
+let category="Tous";
+function display(){
+const search=document.getElementById("search").value.toLowerCase();
+const results=data.filter(f=>{
+const categoryMatch=category==="Tous"||f.country===category||f.genre===category;
+return categoryMatch&&f.title.toLowerCase().includes(search);
+});
+const area=document.getElementById("films");
+area.innerHTML="";
+if(results.length===0){
+area.innerHTML='<div class="empty">Aucun film trouvé.</div>';
+return;
+}
+results.forEach(f=>{
+const card=document.createElement("article");
+card.className="card";
+const poster=document.createElement("div");
+poster.className="poster "+f.style;
+poster.textContent=f.title;
+const info=document.createElement("div");
+info.className="info";
+const title=document.createElement("h3");
+title.textContent=f.title;
+const description=document.createElement("p");
+description.textContent=f.country+" • "+f.genre+" • "+f.year;
+const button=document.createElement("button");
+button.textContent="Bientôt disponible";
+button.disabled=true;
+button.style.opacity="0.7";
+info.append(title,description,button);
+card.append(poster,info);
+area.append(card);
+});
+}
+document.getElementById("search").addEventListener("input",display);
+document.querySelectorAll("[data-cat]").forEach(button=>{
+button.addEventListener("click",()=>{
+category=button.dataset.cat;
+document.querySelectorAll("[data-cat]").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+display();
+});
+});
+display();
+</script>
+</body>
+</html>
