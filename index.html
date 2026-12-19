@@ -9,112 +9,84 @@
 *{box-sizing:border-box}
 body{margin:0;background:#0c1424;color:white;font-family:Arial,sans-serif}
 header{padding:20px;background:#17243a;position:sticky;top:0;z-index:5}
-.logo{font-size:28px;font-weight:bold;color:#ff4565}
+.logo{font-size:30px;font-weight:bold;color:#e93659}
 .logo span{color:white}
-header p{color:#bbc6d6;font-size:13px}
-input{width:100%;padding:14px;border-radius:9px;border:1px solid #35445b;background:#24334a;color:white;font-size:15px}
+header p{color:#bbc6d6}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #40506b;background:#253650;color:white;font-size:16px}
 main{padding:18px;max-width:950px;margin:auto}
-.hero{padding:25px;background:linear-gradient(130deg,#812b50,#243e70);border-radius:15px;margin-bottom:25px}
-.hero h1{font-size:27px}
-.hero p{line-height:1.5;color:#e0e4ef}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:8px 0 18px}
-.categories button{white-space:nowrap;padding:11px 15px;border:1px solid #35445b;border-radius:20px;background:#253650;color:white}
+.hero{padding:30px 24px;background:linear-gradient(120deg,#913b70,#234b80);border-radius:22px;margin:12px 0 35px}
+.hero h1{font-size:32px}
+.hero p{line-height:1.6;font-size:17px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:12px 0}
+.categories button{white-space:nowrap;padding:12px 17px;border:1px solid #40506b;border-radius:30px;background:#253650;color:white;font-size:15px}
 .categories button.active{background:#e93659}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:#19283e;border-radius:12px;overflow:hidden}
-.poster{height:165px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:21px;font-weight:bold;background:linear-gradient(135deg,#91405a,#283d70)}
-.poster.p2{background:linear-gradient(135deg,#28645c,#17213e)}
-.poster.p3{background:linear-gradient(135deg,#81572c,#32213f)}
-.poster.p4{background:linear-gradient(135deg,#414f8a,#171c32)}
-.info{padding:12px}
-.info h3{font-size:16px;margin:0 0 8px}
-.info p{font-size:12px;color:#b9c4d4}
-.info button{width:100%;padding:10px;border:0;border-radius:7px;background:#e93659;color:white;font-weight:bold}
-.empty{padding:25px;text-align:center;color:#bbc6d6;grid-column:1/-1}
-footer{text-align:center;padding:25px;color:#aaa;font-size:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:210px}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.movie{background:#17243a;border-radius:15px;overflow:hidden}
+.poster{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:23px;font-weight:bold;background:linear-gradient(140deg,#87456b,#243d75)}
+.green{background:linear-gradient(140deg,#236c63,#17243a)}
+.gold{background:linear-gradient(140deg,#92703a,#422d55)}
+.blue{background:linear-gradient(140deg,#326c9c,#202b52)}
+.info{padding:13px}
+.info h3{margin:8px 0}
+.info p{font-size:13px;color:#bbc6d6;line-height:1.5}
+.tag{font-size:12px;color:#ffb5c6}
+.movie button{width:100%;padding:11px;border:0;border-radius:8px;background:#e93659;color:white;margin-top:8px;font-weight:bold}
+.empty{text-align:center;padding:30px;color:#bbc6d6}
+footer{text-align:center;padding:30px;color:#9caabd}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">NEX<span>FILMS</span> 🎬</div>
 <p>Le cinéma à portée de main</p>
-<input id="search" type="search" placeholder="Rechercher un film...">
+<input id="search" placeholder="Rechercher un film..." oninput="render()">
 </header>
 <main>
 <section class="hero">
 <h1>Bienvenue sur NexFilms !</h1>
-<p>Découvrez le cinéma congolais, africain et international.</p>
+<p>Découvrez le meilleur du cinéma congolais, africain et international. Explorez des histoires et des aventures extraordinaires.</p>
 </section>
 <h2>Explorer les catégories</h2>
-<div class="categories">
-<button class="active" data-cat="Tous">Tous</button>
-<button data-cat="Congolais">Congolais 🇨🇩</button>
-<button data-cat="Africains">Africains 🌍</button>
-<button data-cat="Action">Action</button>
-<button data-cat="Comédie">Comédie</button>
-<button data-cat="Romance">Romance</button>
-</div>
+<div class="categories" id="categories"></div>
 <h2>Notre catalogue</h2>
-<div class="grid" id="films"></div>
+<div class="grid" id="catalogue"></div>
+<div id="empty"></div>
 </main>
 <footer>
-<div class="logo">NEX<span>FILMS</span></div>
-<p>Une plateforme de découverte du cinéma.</p>
-<p>© 2026 NexFilms. Tous droits réservés.</p>
-<p>Films publiés avec l'autorisation de leurs ayants droit.</p>
+<strong>NEXFILMS 🎬</strong>
+<p>Le cinéma congolais, africain et international.</p>
+<p>© 2026 NexFilms</p>
 </footer>
 <script>
-const data=[
-{title:"Histoires de Kinshasa",country:"Congolais",genre:"Drame",year:"2026",style:""},
-{title:"Voyage Africain",country:"Africains",genre:"Aventure",year:"2026",style:"p2"},
-{title:"Mission d'action",country:"International",genre:"Action",year:"2026",style:"p3"},
-{title:"Une histoire d'amour",country:"Africains",genre:"Romance",year:"2026",style:"p4"}
+const films=[
+{title:"Viva Riva!",year:2010,category:"Congolais",genre:"Drame / Crime",desc:"Une histoire de pouvoir, d'argent et de passion dans les rues de Kinshasa.",color:""},
+{title:"Mami Wata",year:2023,category:"Africains",genre:"Drame / Fantastique",desc:"Une communauté côtière confrontée à une crise de foi et de tradition.",color:"green"},
+{title:"Queen of Katwe",year:2016,category:"Africains",genre:"Drame",desc:"Une jeune fille ougandaise découvre les échecs et poursuit ses rêves.",color:"gold"},
+{title:"Rafiki",year:2018,category:"Africains",genre:"Romance",desc:"Deux jeunes femmes développent une relation dans un environnement difficile.",color:"blue"},
+{title:"The Burial of Kojo",year:2018,category:"Africains",genre:"Drame",desc:"Une histoire familiale entre rêve et réalité.",color:"green"},
+{title:"Eyimofe",year:2020,category:"Africains",genre:"Drame",desc:"Deux habitants de Lagos cherchent une vie meilleure.",color:"gold"},
+{title:"Black Panther",year:2018,category:"Action",genre:"Action / Aventure",desc:"Un héros protège son royaume et son peuple.",color:"blue"},
+{title:"The Woman King",year:2022,category:"Action",genre:"Action / Historique",desc:"Une armée de guerrières protège son royaume.",color:""},
+{title:"A United Kingdom",year:2016,category:"Romance",genre:"Romance / Drame",desc:"Une histoire d'amour qui bouleverse les conventions.",color:"gold"}
 ];
-let category="Tous";
-function display(){
-const search=document.getElementById("search").value.toLowerCase();
-const results=data.filter(f=>{
-const categoryMatch=category==="Tous"||f.country===category||f.genre===category;
-return categoryMatch&&f.title.toLowerCase().includes(search);
-});
-const area=document.getElementById("films");
-area.innerHTML="";
-if(results.length===0){
-area.innerHTML='<div class="empty">Aucun film trouvé.</div>';
-return;
+const cats=["Tous","Congolais","Africains","Action","Romance","Drame"];
+let active="Tous";
+function setCategory(c){
+active=c;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("active",b.textContent===c));
+render();
 }
-results.forEach(f=>{
-const card=document.createElement("article");
-card.className="card";
-const poster=document.createElement("div");
-poster.className="poster "+f.style;
-poster.textContent=f.title;
-const info=document.createElement("div");
-info.className="info";
-const title=document.createElement("h3");
-title.textContent=f.title;
-const description=document.createElement("p");
-description.textContent=f.country+" • "+f.genre+" • "+f.year;
-const button=document.createElement("button");
-button.textContent="Bientôt disponible";
-button.disabled=true;
-button.style.opacity="0.7";
-info.append(title,description,button);
-card.append(poster,info);
-area.append(card);
-});
+function render(){
+const query=document.getElementById("search").value.toLowerCase();
+const list=films.filter(f=>(active==="Tous"||f.category===active||f.genre.toLowerCase().includes(active.toLowerCase()))&&(f.title.toLowerCase().includes(query)||f.desc.toLowerCase().includes(query)));
+document.getElementById("catalogue").innerHTML=list.map(f=>`<article class="movie"><div class="poster ${f.color}">${f.title}</div><div class="info"><div class="tag">${f.category} • ${f.year}</div><h3>${f.title}</h3><p>${f.genre}</p><p>${f.desc}</p><button onclick="trailer('${encodeURIComponent(f.title)}')">Voir la bande-annonce</button><button onclick="watch('${encodeURIComponent(f.title)}')">Trouver où regarder</button></div></article>`).join("");
+document.getElementById("empty").innerHTML=list.length?"":"<p class='empty'>Aucun film trouvé.</p>";
 }
-document.getElementById("search").addEventListener("input",display);
-document.querySelectorAll("[data-cat]").forEach(button=>{
-button.addEventListener("click",()=>{
-category=button.dataset.cat;
-document.querySelectorAll("[data-cat]").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-display();
-});
-});
-display();
+function trailer(title){window.open("https://www.youtube.com/results?search_query="+title+"+official+trailer","_blank");}
+function watch(title){window.open("https://www.justwatch.com/fr/recherche?q="+title,"_blank");}
+document.getElementById("categories").innerHTML=cats.map(c=>`<button class="${c==="Tous"?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
+render();
 </script>
 </body>
 </html>
