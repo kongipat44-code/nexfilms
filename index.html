@@ -2,36 +2,36 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>NexFilms - Le cinéma à portée de main</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
 header{background:#151515;padding:18px;position:sticky;top:0;z-index:10;border-bottom:2px solid #e50914}
-.logo{font-size:27px;font-weight:bold;color:#e50914}
+.logo{font-size:29px;font-weight:bold;color:#e50914}
 .logo span{color:white}
-.subtitle{color:#aaa;font-size:12px;margin-top:5px}
-.search{width:100%;padding:13px;margin-top:15px;border:1px solid #e50914;border-radius:9px;background:#202020;color:white;font-size:15px;outline:none}
-nav{display:flex;gap:9px;overflow-x:auto;padding:15px;scrollbar-width:none}
-nav button{flex-shrink:0;padding:10px 17px;background:#202020;color:white;border:1px solid #444;border-radius:20px;cursor:pointer}
+.subtitle{font-size:12px;color:#aaa;margin-top:5px}
+.search{width:100%;padding:13px;margin-top:15px;background:#222;border:1px solid #444;border-radius:8px;color:white;font-size:15px}
+nav{display:flex;gap:9px;padding:14px;overflow-x:auto;background:#111}
+nav button{white-space:nowrap;padding:11px 17px;border:1px solid #444;border-radius:20px;background:#222;color:white;cursor:pointer}
 nav button.active{background:#e50914;border-color:#e50914}
-main{padding:15px}
-h2{font-size:19px;margin:12px 0 17px}
-.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.film{background:#181818;border-radius:10px;overflow:hidden;border:1px solid #3a1717}
-.film img{width:100%;height:220px;object-fit:cover;display:block;background:#262626}
+main{padding:15px;max-width:1100px;margin:auto}
+h2{font-size:20px}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.film{background:#191919;border:1px solid #351919;border-radius:9px;overflow:hidden}
+.film img{width:100%;height:225px;object-fit:cover;background:#222;display:block}
 .info{padding:10px}
-.info h3{font-size:14px;margin:2px 0 8px}
-.category{font-size:11px;color:#ff4545}
-.info button{width:100%;padding:9px;margin-top:10px;border:0;border-radius:6px;background:#e50914;color:white;font-weight:bold}
-.empty{text-align:center;color:#aaa;padding:35px 10px;grid-column:1/-1}
-footer{text-align:center;color:#888;padding:25px;font-size:12px}
-.modal{display:none;position:fixed;inset:0;z-index:30;background:#000d;align-items:center;justify-content:center;padding:20px}
-.modal-content{background:#181818;border:1px solid #e50914;padding:20px;border-radius:12px;max-width:400px;width:100%}
+.info h3{font-size:14px;margin:3px 0 8px}
+.category{color:#ff5555;font-size:11px}
+.info button{width:100%;padding:10px;margin-top:10px;background:#e50914;color:white;border:0;border-radius:5px;font-weight:bold}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:#aaa}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modal-content{background:#191919;border:1px solid #e50914;border-radius:12px;padding:18px;width:100%;max-width:400px;max-height:90vh;overflow:auto}
 .modal-content img{width:100%;max-height:300px;object-fit:contain}
-.close{float:right;color:white;background:#e50914;border:0;padding:8px 12px;border-radius:5px}
-@media(min-width:650px){.films{grid-template-columns:repeat(4,1fr)}.film img{height:280px}main{max-width:1100px;margin:auto}}
+.close{float:right;background:#e50914;color:white;border:0;padding:9px;border-radius:5px}
+footer{text-align:center;color:#888;padding:25px;font-size:12px}
+@media(min-width:650px){.films{grid-template-columns:repeat(4,1fr)}.film img{height:280px}}
 </style>
 </head>
 <body>
@@ -40,7 +40,7 @@ footer{text-align:center;color:#888;padding:25px;font-size:12px}
  <div class="subtitle">Le cinéma à portée de main</div>
  <input class="search" id="search" placeholder="Rechercher un film...">
 </header>
-<nav id="categories">
+<nav>
  <button class="active" data-cat="Tous">Accueil</button>
  <button data-cat="Action">Action</button>
  <button data-cat="Horreur">Horreur</button>
@@ -53,7 +53,7 @@ footer{text-align:center;color:#888;padding:25px;font-size:12px}
  <h2 id="heading">Tous les films</h2>
  <div class="films" id="films"></div>
 </main>
-<footer>© 2026 NexFilms - Tous droits réservés.</footer>
+<footer>© 2026 NexFilms. Tous droits réservés.</footer>
 <div class="modal" id="modal">
  <div class="modal-content">
   <button class="close" onclick="closeModal()">Fermer ✕</button>
@@ -62,13 +62,14 @@ footer{text-align:center;color:#888;padding:25px;font-size:12px}
 </div>
 <script>
 const movies=[
-{title:"Inception",category:"Action",year:"2010",poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",description:"Un spécialiste du rêve doit accomplir une mission extraordinaire."},
-{title:"Avengers: Endgame",category:"Action",year:"2019",poster:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",description:"Les Avengers tentent de sauver l'univers."},
-{title:"Black Panther",category:"Africain",year:"2018",poster:"https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",description:"L'histoire du royaume fictif du Wakanda."},
-{title:"Titanic",category:"Romance",year:"1997",poster:"https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",description:"Une histoire d'amour à bord du célèbre paquebot."},
-{title:"The Conjuring",category:"Horreur",year:"2013",poster:"https://image.tmdb.org/t/p/w500/wVYREutTvI2tm7Oo7FAQ5rL5s4d.jpg",description:"Une famille est confrontée à des phénomènes inquiétants."},
-{title:"The Lion King",category:"Aventure",year:"2019",poster:"https://image.tmdb.org/t/p/w500/dzBtMocZuJbjLOXvrl4zGYigDzh.jpg",description:"Une aventure au cœur de la savane."},
-{title:"Extraction",category:"Action",year:"2020",poster:"https://image.tmdb.org/t/p/w500/nygOUcBKPHFTbxsYRFZVePqgPK6.jpg",description:"Une mission dangereuse pour sauver un jeune garçon."}
+{title:"Inception",category:"Action",year:"2010",poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",description:"Un voleur spécialisé dans les rêves reçoit une mission extraordinaire."},
+{title:"Avengers: Endgame",category:"Action",year:"2019",poster:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",description:"Les Avengers se réunissent pour tenter de sauver l'univers."},
+{title:"Black Panther",category:"Africain",year:"2018",poster:"https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",description:"Découvrez le royaume fictif du Wakanda."},
+{title:"Titanic",category:"Romance",year:"1997",poster:"https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",description:"Une grande histoire d'amour à bord du Titanic."},
+{title:"The Conjuring",category:"Horreur",year:"2013",poster:"https://image.tmdb.org/t/p/w500/wVYREutTvI2tm7Oo7FAQ5rL5s4d.jpg",description:"Une famille fait face à des phénomènes mystérieux."},
+{title:"The Lion King",category:"Aventure",year:"2019",poster:"https://image.tmdb.org/t/p/w500/dzBtMocZuJbjLOXvrl4zGYigDzh.jpg",description:"Une aventure dans les terres de la savane."},
+{title:"Extraction",category:"Action",year:"2020",poster:"https://image.tmdb.org/t/p/w500/nygOUcBKPHFTbxsYRFZVePqgPK6.jpg",description:"Un mercenaire part accomplir une mission dangereuse."},
+{title:"Jumanji",category:"Comédie",year:"2017",poster:"https://image.tmdb.org/t/p/w500/pSgXKPU5h6U89ipF7HBYajvYt7j.jpg",description:"Un jeu mystérieux entraîne quatre amis dans une aventure."}
 ];
 let currentCategory="Tous";
 function displayFilms(){
@@ -76,32 +77,32 @@ function displayFilms(){
  const search=document.getElementById("search").value.toLowerCase();
  const filtered=movies.filter(movie=>(currentCategory==="Tous"||movie.category===currentCategory)&&movie.title.toLowerCase().includes(search));
  container.innerHTML="";
- if(filtered.length===0){container.innerHTML='<div class="empty">Aucun film trouvé dans cette catégorie.</div>';return;}
+ if(!filtered.length){container.innerHTML='<div class="empty">Aucun film trouvé dans cette catégorie.</div>';return;}
  filtered.forEach(movie=>{
   const card=document.createElement("div");card.className="film";
-  const img=document.createElement("img");img.src=movie.poster;img.alt=movie.title+" affiche";img.loading="lazy";
-  img.onerror=()=>{img.alt="Affiche indisponible";};
+  const img=document.createElement("img");img.src=movie.poster;img.alt="Affiche de "+movie.title;img.loading="lazy";
   const info=document.createElement("div");info.className="info";
   const title=document.createElement("h3");title.textContent=movie.title;
-  const category=document.createElement("div");category.className="category";category.textContent=movie.category+" • "+movie.year;
+  const cat=document.createElement("div");cat.className="category";cat.textContent=movie.category+" • "+movie.year;
   const button=document.createElement("button");button.textContent="Voir les détails";button.onclick=()=>openModal(movie);
-  info.append(title,category,button);card.append(img,info);container.appendChild(card);
+  info.append(title,cat,button);card.append(img,info);container.append(card);
  });
 }
-document.querySelectorAll("nav button").forEach(button=>button.addEventListener("click",()=>{
+document.querySelectorAll("nav button").forEach(button=>button.onclick=()=>{
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");currentCategory=button.dataset.cat;
  document.getElementById("heading").textContent=currentCategory==="Tous"?"Tous les films":"Films "+currentCategory;
  displayFilms();
-}));
-document.getElementById("search").addEventListener("input",displayFilms);
+});
+document.getElementById("search").oninput=displayFilms;
 function openModal(movie){
  const details=document.getElementById("details");details.innerHTML="";
  const title=document.createElement("h2");title.textContent=movie.title;
  const img=document.createElement("img");img.src=movie.poster;img.alt=movie.title;
  const description=document.createElement("p");description.textContent=movie.description;
  const category=document.createElement("p");category.textContent=movie.category+" • "+movie.year;
- details.append(title,img,description,category);document.getElementById("modal").style.display="flex";
+ details.append(title,img,description,category);
+ document.getElementById("modal").style.display="flex";
 }
 function closeModal(){document.getElementById("modal").style.display="none";}
 displayFilms();
