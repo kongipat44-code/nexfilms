@@ -1,55 +1,103 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827"><title>NexFilms - Le cinéma à portée de main</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>NexFilms - Le cinéma à portée de main</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1424;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;background:#17243a;position:sticky;top:0;z-index:5}
+header{padding:20px;background:#17243a;position:sticky;top:0;z-index:5;box-shadow:0 5px 18px #0003}
 .logo{font-size:30px;font-weight:800;color:#e93659}.logo span{color:#fff}
-header p{color:#bbc6d6;margin:8px 0 16px}input{width:100%;padding:15px;border-radius:12px;border:1px solid #40506b;background:#253650;color:#fff;font-size:16px}
+header p{color:#bbc6d6;margin:8px 0 16px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #40506b;background:#253650;color:#fff;font-size:16px}
 main{padding:18px;max-width:1000px;margin:auto}.hero{padding:28px 24px;background:linear-gradient(120deg,#913b70,#234b80);border-radius:22px;margin:12px 0 30px}
-.hero h1{font-size:30px;margin-top:0}.hero p{line-height:1.6}.categories{display:flex;gap:9px;overflow-x:auto;padding:10px 0 18px}
+.hero h1{font-size:30px;margin-top:0}.hero p{line-height:1.6;color:#f0eaf4}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:10px 0 18px;scrollbar-width:thin}
 .categories button{white-space:nowrap;padding:12px 17px;border:1px solid #40506b;border-radius:30px;background:#253650;color:#fff;font-size:15px}
-.categories button.active{background:#e93659;border-color:#e93659}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.movie{background:#17243a;border-radius:15px;overflow:hidden;min-width:0}.poster{height:250px;width:100%;display:block;object-fit:cover;background:#243d75}
-.poster-fallback{height:250px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:22px;font-weight:bold;background:linear-gradient(140deg,#87456b,#243d75)}
-.info{padding:13px}.info h3{margin:8px 0}.info p{font-size:13px;color:#bbc6d6;line-height:1.5}.tag{font-size:12px;color:#ffb5c6}
-.platforms{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.platforms a{display:block;text-align:center;text-decoration:none;padding:10px 5px;border-radius:8px;background:#293a55;color:white;font-size:12px;font-weight:bold}
+.categories button.active{background:#e93659;border-color:#e93659}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.movie{background:#17243a;border-radius:15px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.poster{height:190px;width:100%;display:block;object-fit:cover;background:#243d75}
+.poster-fallback{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:21px;font-weight:bold;background:linear-gradient(140deg,#87456b,#243d75)}
+.poster-fallback.green{background:linear-gradient(140deg,#236c63,#17243a)}.poster-fallback.gold{background:linear-gradient(140deg,#92703a,#422d55)}.poster-fallback.blue{background:linear-gradient(140deg,#326c9c,#202b52)}
+.info{padding:13px;display:flex;flex-direction:column;flex:1}.info h3{margin:8px 0;font-size:18px}.info p{font-size:13px;color:#bbc6d6;line-height:1.5;margin:7px 0}.tag{font-size:12px;color:#ffb5c6}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:12px}
+.platforms a{display:block;text-align:center;text-decoration:none;padding:11px 5px;border-radius:8px;background:#293a55;color:white;font-size:12px;font-weight:bold;min-height:39px}
 .netflix{background:#e50914!important}.prime{background:#146eb4!important}.youtube{background:#c4302b!important}.guide{background:#43516a!important}
 .note{font-size:12px;color:#aebbd0;line-height:1.5;margin-top:16px}.empty{text-align:center;padding:28px;color:#bbc6d6}
-footer{text-align:center;padding:30px;color:#9caabd;font-size:13px}@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.poster,.poster-fallback{height:310px}}
-</style></head><body>
-<header><div class="logo">NEX<span>FILMS</span> 🎬</div><p>Le cinéma à portée de main</p>
-<input id="search" placeholder="Rechercher un film..." oninput="render()"></header>
-<main><section class="hero"><h1>Bienvenue sur NexFilms !</h1><p>Découvrez le cinéma congolais, africain et international. Retrouvez les affiches, bandes-annonces et plateformes pour rechercher vos films préférés.</p></section>
-<h2>Explorer les catégories</h2><div class="categories" id="categories"></div><h2>Notre catalogue</h2><div class="grid" id="catalogue"></div><div id="empty"></div>
-<p class="note">Les boutons ouvrent les plateformes ou leurs pages de recherche. La disponibilité varie selon le pays et l'abonnement. NexFilms ne diffuse ni n'héberge les films. Les affiches sont ajoutées progressivement ; les titres sans affiche utilisent un visuel de remplacement.</p></main>
+footer{text-align:center;padding:30px;color:#9caabd;font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.poster,.poster-fallback{height:260px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NEX<span>FILMS</span> 🎬</div>
+  <p>Le cinéma à portée de main</p>
+  <input id="search" type="search" placeholder="Rechercher un film, un pays ou un genre..." oninput="render()" aria-label="Rechercher un film">
+</header>
+<main>
+  <section class="hero">
+    <h1>Bienvenue sur NexFilms !</h1>
+    <p>Découvrez le cinéma congolais, africain et international. Retrouvez les bandes-annonces et recherchez où voir vos films préférés.</p>
+  </section>
+  <h2>Explorer les catégories</h2>
+  <div class="categories" id="categories"></div>
+  <h2>Notre catalogue <span id="count" style="font-size:14px;color:#bbc6d6;font-weight:normal"></span></h2>
+  <div class="grid" id="catalogue"></div>
+  <div id="empty"></div>
+  <p class="note"><strong>Information importante :</strong> les boutons Netflix et Prime Video ouvrent une recherche sur ces plateformes ; ils ne garantissent pas que le film soit disponible en RDC. Le catalogue et les droits changent selon le pays et la date. « Où regarder ? » ouvre une recherche JustWatch. NexFilms ne diffuse ni n'héberge les films.</p>
+</main>
 <footer><strong>NEXFILMS 🎬</strong><p>Le cinéma congolais, africain et international.</p><p>© 2026 NexFilms</p></footer>
 <script>
-const films=[
-{title:"Viva Riva!",year:2010,category:"Congolais",genre:"Drame / Crime",desc:"Une histoire de pouvoir, d'argent et de passion dans les rues de Kinshasa."},
-{title:"Mami Wata",year:2023,category:"Africains",genre:"Drame / Fantastique",desc:"Une communauté côtière confrontée à une crise de foi et de tradition.",poster:"https://images.squarespace-cdn.com/content/v1/695bd0f9d48ce723dc2fb80c/1767624966388-8JZOT2JBXDQEDBHYN3RC/Mami-Wata_Black-Poster_WEB.png"},
-{title:"Queen of Katwe",year:2016,category:"Africains",genre:"Drame",desc:"Une jeune fille ougandaise découvre les échecs et poursuit ses rêves."},
-{title:"Rafiki",year:2018,category:"Africains",genre:"Romance",desc:"Deux jeunes femmes développent une relation dans un environnement difficile."},
-{title:"The Burial of Kojo",year:2018,category:"Africains",genre:"Drame",desc:"Une histoire familiale entre rêve et réalité."},
-{title:"Eyimofe",year:2020,category:"Africains",genre:"Drame",desc:"Deux habitants de Lagos cherchent une vie meilleure."},
-{title:"Black Panther",year:2018,category:"Action",genre:"Action / Aventure",desc:"Un héros protège son royaume et son peuple."},
-{title:"The Woman King",year:2022,category:"Action",genre:"Action / Historique",desc:"Une armée de guerrières protège son royaume."},
-{title:"A United Kingdom",year:2016,category:"Romance",genre:"Romance / Drame",desc:"Une histoire d'amour qui bouleverse les conventions."}
+const films = [
+ {title:"Viva Riva!",year:2010,category:"Congolais",genre:"Drame / Crime",country:"RDC",desc:"Un jeune homme revient à Kinshasa avec un chargement d'essence et se retrouve entraîné dans le monde du crime."},
+ {title:"Maman Colonelle",year:2017,category:"Congolais",genre:"Documentaire",country:"RDC",desc:"Portrait de la colonelle Honorine, engagée dans la protection des femmes et des enfants dans l'est de la RDC.",color:"green"},
+ {title:"Kinshasa Makambo",year:2018,category:"Congolais",genre:"Documentaire",country:"RDC",desc:"Trois jeunes militants font face aux tensions politiques et à la lutte citoyenne à Kinshasa.",color:"blue"},
+ {title:"Système K",year:2019,category:"Congolais",genre:"Documentaire / Art",country:"RDC",desc:"Immersion dans la scène artistique inventive et indépendante de Kinshasa.",color:"gold"},
+ {title:"Mami Wata",year:2023,category:"Africains",genre:"Drame / Fantastique",country:"Nigeria",desc:"Dans un village côtier, deux sœurs affrontent une crise qui bouleverse leur communauté et ses traditions.",poster:"https://images.squarespace-cdn.com/content/v1/695bd0f9d48ce723dc2fb80c/1767624966388-8JZOT2JBXDQEDBHYN3RC/Mami-Wata_Black-Poster_WEB.png"},
+ {title:"Queen of Katwe",year:2016,category:"Africains",genre:"Drame / Biographie",country:"Ouganda",desc:"Une jeune fille de Katwe découvre les échecs et travaille pour changer son avenir.",color:"gold"},
+ {title:"Rafiki",year:2018,category:"Africains",genre:"Romance / Drame",country:"Kenya",desc:"Deux jeunes femmes se rapprochent malgré les pressions de leur entourage.",color:"blue"},
+ {title:"The Burial of Kojo",year:2018,category:"Africains",genre:"Drame / Fantastique",country:"Ghana",desc:"Une jeune fille raconte une histoire familiale traversée par les rêves, les souvenirs et le mystère.",color:"green"},
+ {title:"Eyimofe (This Is My Desire)",year:2020,category:"Africains",genre:"Drame",country:"Nigeria",desc:"À Lagos, deux personnes cherchent à améliorer leur vie et à partir vers un avenir différent.",color:"gold"},
+ {title:"Atlantics",year:2019,category:"Africains",genre:"Drame / Fantastique",country:"Sénégal",desc:"À Dakar, une jeune femme attend le retour de son amoureux parti en mer.",color:"blue"},
+ {title:"The Boy Who Harnessed the Wind",year:2019,category:"Africains",genre:"Drame / Biographie",country:"Malawi",desc:"Un adolescent construit une éolienne pour aider son village frappé par la sécheresse.",color:"green"},
+ {title:"Supa Modo",year:2018,category:"Africains",genre:"Drame / Famille",country:"Kenya",desc:"Une petite fille passionnée de super-héros rêve de devenir elle-même une héroïne.",color:"gold"},
+ {title:"Nairobi Half Life",year:2012,category:"Africains",genre:"Drame / Crime",country:"Kenya",desc:"Un jeune homme venu à Nairobi pour devenir acteur découvre une réalité bien plus dure.",color:"blue"},
+ {title:"The Milkmaid",year:2020,category:"Africains",genre:"Drame",country:"Nigeria",desc:"Deux sœurs sont séparées par la violence et cherchent à se retrouver.",color:"green"},
+ {title:"Tsotsi",year:2005,category:"Africains",genre:"Drame / Crime",country:"Afrique du Sud",desc:"Un jeune chef de gang voit sa vie bouleversée après un événement inattendu.",color:"gold"},
+ {title:"Black Panther",year:2018,category:"Action",genre:"Action / Aventure",country:"États-Unis",desc:"T'Challa doit protéger le Wakanda et assumer son rôle de roi.",color:"blue"},
+ {title:"The Woman King",year:2022,category:"Action",genre:"Action / Historique",country:"États-Unis",desc:"Une générale et son régiment de guerrières défendent le royaume du Dahomey.",color:"gold"},
+ {title:"A United Kingdom",year:2016,category:"Romance",genre:"Romance / Drame",country:"Royaume-Uni / Botswana",desc:"L'histoire vraie d'un amour qui fait face aux conventions et aux enjeux politiques.",color:"green"},
+ {title:"The Lion King",year:1994,category:"International",genre:"Animation / Aventure",country:"États-Unis",desc:"Simba apprend à trouver sa place et à assumer son destin dans la savane.",color:"gold"},
+ {title:"The Pursuit of Happyness",year:2006,category:"International",genre:"Drame / Biographie",country:"États-Unis",desc:"Un père se bat pour offrir un avenir meilleur à son fils malgré les difficultés.",color:"blue"}
 ];
-const cats=["Tous","Congolais","Africains","Action","Romance","Drame"];let active="Tous";
-function setCategory(c){active=c;document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("active",b.textContent===c));render()}
+const cats=["Tous","Congolais","Africains","Action","Romance","Drame","Documentaire","International"];
+let active="Tous";
+function setCategory(c){active=c;document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("active",b.dataset.category===c));render()}
 function searchUrl(base,title){return base+encodeURIComponent(title)}
-function render(){const q=document.getElementById("search").value.toLowerCase();
-const list=films.filter(f=>(active==="Tous"||f.category===active||f.genre.toLowerCase().includes(active.toLowerCase()))&&(f.title.toLowerCase().includes(q)||f.desc.toLowerCase().includes(q)));
-document.getElementById("catalogue").innerHTML=list.map(f=>`<article class="movie">
-${f.poster?`<img class="poster" src="${f.poster}" alt="Affiche de ${f.title}" loading="lazy" onerror="this.outerHTML='<div class=&quot;poster-fallback&quot;>${f.title}</div>'">`:`<div class="poster-fallback">${f.title}</div>`}
-<div class="info"><div class="tag">${f.category} • ${f.year}</div><h3>${f.title}</h3><p>${f.genre}</p><p>${f.desc}</p>
-<div class="platforms"><a class="netflix" target="_blank" rel="noopener" href="${searchUrl('https://www.netflix.com/search?q=',f.title)}">Netflix</a>
-<a class="prime" target="_blank" rel="noopener" href="${searchUrl('https://www.primevideo.com/search/ref=atv_nb_sr?phrase=',f.title)}">Prime Video</a>
-<a class="youtube" target="_blank" rel="noopener" href="${searchUrl('https://www.youtube.com/results?search_query=',f.title+' bande annonce')}">Bande-annonce</a>
-<a class="guide" target="_blank" rel="noopener" href="${searchUrl('https://www.justwatch.com/cd/recherche?q=',f.title)}">Où regarder ?</a></div></div></article>`).join("");
-document.getElementById("empty").innerHTML=list.length?"":"<p class='empty'>Aucun film trouvé.</p>"}
-document.getElementById("categories").innerHTML=cats.map(c=>`<button class="${c==="Tous"?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");render();
-</script></body></html>
+function posterMarkup(f){if(f.poster){return `<img class="poster" src="${f.poster}" alt="Affiche de ${f.title}" loading="lazy" onerror="this.outerHTML='<div class=&quot;poster-fallback ${f.color||""}&quot;>${f.title}</div>'">`}return `<div class="poster-fallback ${f.color||""}">${f.title}</div>`}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=films.filter(f=>{
+  const categoryMatch=active==="Tous"||f.category===active||f.genre.toLowerCase().includes(active.toLowerCase());
+  const text=[f.title,f.desc,f.genre,f.country,f.category,String(f.year)].join(" ").toLowerCase();
+  return categoryMatch&&text.includes(q);
+ });
+ document.getElementById("count").textContent=`(${list.length} film${list.length>1?"s":""})`;
+ document.getElementById("catalogue").innerHTML=list.map(f=>`<article class="movie">
+  ${posterMarkup(f)}
+  <div class="info"><div class="tag">${f.category} • ${f.country} • ${f.year}</div><h3>${f.title}</h3><p>${f.genre}</p><p>${f.desc}</p>
+  <div class="platforms">
+   <a class="netflix" target="_blank" rel="noopener" href="${searchUrl("https://www.netflix.com/search?q=",f.title)}">Netflix</a>
+   <a class="prime" target="_blank" rel="noopener" href="${searchUrl("https://www.primevideo.com/search/ref=atv_nb_sr?phrase=",f.title)}">Prime Video</a>
+   <a class="youtube" target="_blank" rel="noopener" href="${searchUrl("https://www.youtube.com/results?search_query=",f.title+" bande annonce officielle")} ">Bande-annonce</a>
+   <a class="guide" target="_blank" rel="noopener" href="${searchUrl("https://www.justwatch.com/recherche?q=",f.title)}">Où regarder ?</a>
+  </div></div></article>`).join("");
+ document.getElementById("empty").innerHTML=list.length?"":"<p class='empty'>Aucun film trouvé. Essaie un autre titre ou une autre catégorie.</p>";
+}
+document.getElementById("categories").innerHTML=cats.map(c=>`<button data-category="${c}" class="${c==="Tous"?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
+render();
+</script>
+</body>
+</html>
