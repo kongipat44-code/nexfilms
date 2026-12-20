@@ -2,122 +2,109 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>NexFilms — Le cinéma à portée de main</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>NexFilms - Le cinéma à portée de main</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#f4f7fb;--muted:#aab7ca;--accent:#e50914;--line:#26364f}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{padding:22px 5%;background:linear-gradient(120deg,#111d31,#1b2942);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;letter-spacing:.4px}.brand span{color:#ff3440}
-header p{margin:8px 0 0;color:var(--muted)}
-main{max-width:1200px;margin:auto;padding:22px 5% 50px}
-.searchbar{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
-input{flex:1;min-width:210px;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:#101b2d;color:white;font-size:15px}
-.section-title{font-size:20px;margin:24px 0 12px}
-.filters{display:flex;gap:9px;flex-wrap:wrap}
-.filter{border:1px solid var(--line);background:var(--panel);color:#e9eff8;padding:9px 14px;border-radius:22px;cursor:pointer}
-.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px;margin-top:18px}
-.movie{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;transition:.2s}
-.movie:hover{transform:translateY(-4px);border-color:#607493}
-.poster{height:210px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-weight:800;font-size:19px;line-height:1.25;background:linear-gradient(145deg,#253d5e,#111827)}
-.poster small{display:block;font-size:11px;color:#d5deeb;margin-top:8px;font-weight:500}
-.movie-info{padding:11px}.movie-info strong{display:block;font-size:14px}.movie-info span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
-.empty{color:var(--muted);padding:25px;text-align:center;background:var(--panel);border-radius:12px}
-footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:12px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;padding:18px;overflow:auto}
-.modal.open{display:flex;align-items:center;justify-content:center}
-.detail{width:min(720px,100%);background:#111d30;border:1px solid #344765;border-radius:16px;padding:22px;position:relative}
-.close{position:absolute;right:15px;top:12px;background:#26364f;color:white;border:0;border-radius:50%;width:35px;height:35px;font-size:20px;cursor:pointer}
-.detail h2{margin:5px 42px 8px 0;font-size:25px}.meta{color:#b9c6d8;font-size:13px;line-height:1.7}
-.synopsis{line-height:1.6;color:#e2e9f3}
-.platforms{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.platforms a{display:inline-block;text-decoration:none;color:white;background:#263b59;border:1px solid #3a5274;padding:10px 13px;border-radius:9px;font-size:13px;font-weight:bold}
-.platforms a:hover{background:var(--accent);border-color:var(--accent)}
-.note{font-size:12px;color:var(--muted);margin-top:14px}
-@media(max-width:480px){.poster{height:185px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:25px}}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#151515;padding:18px;position:sticky;top:0;z-index:10;border-bottom:2px solid #e50914}
+.logo{font-size:27px;font-weight:bold;color:#e50914}
+.logo span{color:white}
+.subtitle{color:#aaa;font-size:12px;margin-top:5px}
+.search{width:100%;padding:13px;margin-top:15px;border:1px solid #e50914;border-radius:9px;background:#202020;color:white;font-size:15px;outline:none}
+nav{display:flex;gap:9px;overflow-x:auto;padding:15px;scrollbar-width:none}
+nav button{flex-shrink:0;padding:10px 17px;background:#202020;color:white;border:1px solid #444;border-radius:20px;cursor:pointer}
+nav button.active{background:#e50914;border-color:#e50914}
+main{padding:15px}
+h2{font-size:19px;margin:12px 0 17px}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.film{background:#181818;border-radius:10px;overflow:hidden;border:1px solid #3a1717}
+.film img{width:100%;height:220px;object-fit:cover;display:block;background:#262626}
+.info{padding:10px}
+.info h3{font-size:14px;margin:2px 0 8px}
+.category{font-size:11px;color:#ff4545}
+.info button{width:100%;padding:9px;margin-top:10px;border:0;border-radius:6px;background:#e50914;color:white;font-weight:bold}
+.empty{text-align:center;color:#aaa;padding:35px 10px;grid-column:1/-1}
+footer{text-align:center;color:#888;padding:25px;font-size:12px}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#000d;align-items:center;justify-content:center;padding:20px}
+.modal-content{background:#181818;border:1px solid #e50914;padding:20px;border-radius:12px;max-width:400px;width:100%}
+.modal-content img{width:100%;max-height:300px;object-fit:contain}
+.close{float:right;color:white;background:#e50914;border:0;padding:8px 12px;border-radius:5px}
+@media(min-width:650px){.films{grid-template-columns:repeat(4,1fr)}.film img{height:280px}main{max-width:1100px;margin:auto}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">🎬 Nex<span>Films</span></div>
-  <p>Le cinéma à portée de main — découvre ton prochain film.</p>
+ <div class="logo">NEX<span>FILMS</span></div>
+ <div class="subtitle">Le cinéma à portée de main</div>
+ <input class="search" id="search" placeholder="Rechercher un film...">
 </header>
+<nav id="categories">
+ <button class="active" data-cat="Tous">Accueil</button>
+ <button data-cat="Action">Action</button>
+ <button data-cat="Horreur">Horreur</button>
+ <button data-cat="Africain">Films africains</button>
+ <button data-cat="Romance">Romance</button>
+ <button data-cat="Comédie">Comédie</button>
+ <button data-cat="Aventure">Aventure</button>
+</nav>
 <main>
-  <div class="searchbar"><input id="search" type="search" placeholder="Rechercher un film, un genre ou un pays…" aria-label="Rechercher"></div>
-  <h2 class="section-title">Explorer par catégorie</h2>
-  <div class="filters" id="filters"></div>
-  <h2 class="section-title" id="catalogueTitle">Tous les films</h2>
-  <div class="grid" id="catalogue"></div>
+ <h2 id="heading">Tous les films</h2>
+ <div class="films" id="films"></div>
 </main>
-<footer>NexFilms · Catalogue de découverte. Les liens ouvrent une recherche sur les plateformes.</footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-  <div class="detail">
-    <button class="close" id="close" aria-label="Fermer">×</button>
-    <h2 id="detailTitle"></h2>
-    <div class="meta" id="detailMeta"></div>
-    <p class="synopsis" id="detailSynopsis"></p>
-    <div class="meta" id="detailCast"></div>
-    <h3>Où chercher ce film ?</h3>
-    <div class="platforms" id="platforms"></div>
-    <p class="note">La présence d’un film dépend du pays, de l’abonnement et du catalogue disponible. Vérifie le résultat sur la plateforme.</p>
-  </div>
+<footer>© 2026 NexFilms - Tous droits réservés.</footer>
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">Fermer ✕</button>
+  <div id="details"></div>
+ </div>
 </div>
 <script>
-const films = [
- {t:"Mami Wata",y:2023,c:"Nigeria",g:"Drame",d:"C.J. 'Fiery' Obasi",a:"Evelyne Ily, Kelechi Udegbe",s:"Dans un village côtier, une gardienne des traditions doit faire face aux tensions qui menacent sa communauté."},
- {t:"The Woman King",y:2022,c:"États-Unis",g:"Action",d:"Gina Prince-Bythewood",a:"Viola Davis, Thuso Mbedu",s:"Une unité de guerrières protège son royaume et affronte de puissants adversaires."},
- {t:"Black Panther",y:2018,c:"États-Unis",g:"Action",d:"Ryan Coogler",a:"Chadwick Boseman, Lupita Nyong'o",s:"Après la mort de son père, T'Challa doit défendre le Wakanda et assumer son rôle de roi."},
- {t:"The Beekeeper",y:2024,c:"États-Unis",g:"Action",d:"David Ayer",a:"Jason Statham, Emmy Raver-Lampman",s:"Un homme lié à une organisation secrète mène une vengeance contre un réseau criminel."},
- {t:"A Quiet Place",y:2018,c:"États-Unis",g:"Horreur",d:"John Krasinski",a:"Emily Blunt, John Krasinski",s:"Une famille tente de survivre dans un monde où le moindre bruit attire des créatures dangereuses."},
- {t:"Get Out",y:2017,c:"États-Unis",g:"Horreur",d:"Jordan Peele",a:"Daniel Kaluuya, Allison Williams",s:"Un jeune homme découvre d'inquiétants secrets lors d'une visite dans la famille de sa petite amie."},
- {t:"The Conjuring",y:2013,c:"États-Unis",g:"Horreur",d:"James Wan",a:"Vera Farmiga, Patrick Wilson",s:"Deux enquêteurs spécialisés dans le paranormal viennent en aide à une famille terrorisée."},
- {t:"Anyone But You",y:2023,c:"États-Unis",g:"Romance",d:"Will Gluck",a:"Sydney Sweeney, Glen Powell",s:"Deux personnes qui ne s'apprécient guère font semblant d'être en couple lors d'un mariage."},
- {t:"Titanic",y:1997,c:"États-Unis",g:"Romance",d:"James Cameron",a:"Leonardo DiCaprio, Kate Winslet",s:"À bord d'un paquebot, deux jeunes gens de milieux différents vivent une histoire d'amour."},
- {t:"The Notebook",y:2004,c:"États-Unis",g:"Romance",d:"Nick Cassavetes",a:"Ryan Gosling, Rachel McAdams",s:"Un homme raconte une histoire d'amour qui a marqué toute une vie."},
- {t:"The Intern",y:2015,c:"États-Unis",g:"Comédie",d:"Nancy Meyers",a:"Robert De Niro, Anne Hathaway",s:"Un retraité devient stagiaire dans une entreprise de mode et noue une amitié inattendue."},
- {t:"Home Alone",y:1990,c:"États-Unis",g:"Comédie",d:"Chris Columbus",a:"Macaulay Culkin, Joe Pesci",s:"Oublié à la maison pendant les vacances, un enfant doit se débrouiller face à deux cambrioleurs."},
- {t:"The Pursuit of Happyness",y:2006,c:"États-Unis",g:"Drame",d:"Gabriele Muccino",a:"Will Smith, Jaden Smith",s:"Un père traverse de grandes difficultés tout en essayant de construire un avenir meilleur pour son fils."},
- {t:"The Boy Who Harnessed the Wind",y:2019,c:"Royaume-Uni / Malawi",g:"Drame",d:"Chiwetel Ejiofor",a:"Maxwell Simba, Chiwetel Ejiofor",s:"Un adolescent du Malawi imagine une solution technique pour aider son village frappé par la sécheresse."},
- {t:"The Adam Project",y:2022,c:"États-Unis",g:"Science-fiction",d:"Shawn Levy",a:"Ryan Reynolds, Walker Scobell",s:"Un pilote venu du futur rencontre son jeune lui-même et tente de réparer le passé."},
- {t:"Interstellar",y:2014,c:"États-Unis",g:"Science-fiction",d:"Christopher Nolan",a:"Matthew McConaughey, Anne Hathaway",s:"Des explorateurs partent au-delà de notre système solaire à la recherche d'un avenir pour l'humanité."},
- {t:"The Gray Man",y:2022,c:"États-Unis",g:"Thriller",d:"Anthony et Joe Russo",a:"Ryan Gosling, Chris Evans",s:"Un agent secret devient la cible d'une chasse internationale après avoir découvert des informations sensibles."},
- {t:"Knives Out",y:2019,c:"États-Unis",g:"Thriller",d:"Rian Johnson",a:"Daniel Craig, Ana de Armas",s:"Un détective enquête sur la mort mystérieuse d'un célèbre romancier."}
+const movies=[
+{title:"Inception",category:"Action",year:"2010",poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",description:"Un spécialiste du rêve doit accomplir une mission extraordinaire."},
+{title:"Avengers: Endgame",category:"Action",year:"2019",poster:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",description:"Les Avengers tentent de sauver l'univers."},
+{title:"Black Panther",category:"Africain",year:"2018",poster:"https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",description:"L'histoire du royaume fictif du Wakanda."},
+{title:"Titanic",category:"Romance",year:"1997",poster:"https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",description:"Une histoire d'amour à bord du célèbre paquebot."},
+{title:"The Conjuring",category:"Horreur",year:"2013",poster:"https://image.tmdb.org/t/p/w500/wVYREutTvI2tm7Oo7FAQ5rL5s4d.jpg",description:"Une famille est confrontée à des phénomènes inquiétants."},
+{title:"The Lion King",category:"Aventure",year:"2019",poster:"https://image.tmdb.org/t/p/w500/dzBtMocZuJbjLOXvrl4zGYigDzh.jpg",description:"Une aventure au cœur de la savane."},
+{title:"Extraction",category:"Action",year:"2020",poster:"https://image.tmdb.org/t/p/w500/nygOUcBKPHFTbxsYRFZVePqgPK6.jpg",description:"Une mission dangereuse pour sauver un jeune garçon."}
 ];
-const categories=["Tous","Action","Horreur","Comédie","Drame","Romance","Science-fiction","Thriller"];
-let selected="Tous";
-const filters=document.getElementById("filters"), catalogue=document.getElementById("catalogue"), search=document.getElementById("search");
-function makeFilters(){filters.innerHTML="";categories.forEach(cat=>{const b=document.createElement("button");b.className="filter"+(selected===cat?" active":"");b.textContent=cat;b.onclick=()=>{selected=cat;makeFilters();render()};filters.appendChild(b)})}
-function render(){
- const q=search.value.trim().toLowerCase();
- const found=films.filter(f=>(selected==="Tous"||f.g===selected)&&[f.t,f.g,f.c,f.d].join(" ").toLowerCase().includes(q));
- document.getElementById("catalogueTitle").textContent=selected==="Tous"?"Tous les films":selected;
- catalogue.innerHTML="";
- if(!found.length){catalogue.innerHTML='<div class="empty">Aucun film trouvé. Essaie un autre mot ou une autre catégorie.</div>';return}
- found.forEach(f=>{
-  const card=document.createElement("article");card.className="movie";card.tabIndex=0;
-  const poster=document.createElement("div");poster.className="poster";poster.innerHTML=`<div>🎞️<br>${f.t}<small>${f.y} · ${f.g}</small></div>`;
-  const info=document.createElement("div");info.className="movie-info";info.innerHTML=`<strong>${f.t}</strong><span>${f.y} · ${f.c}</span>`;
-  card.append(poster,info);card.onclick=()=>openFilm(f);card.onkeydown=e=>{if(e.key==="Enter")openFilm(f)};catalogue.appendChild(card);
+let currentCategory="Tous";
+function displayFilms(){
+ const container=document.getElementById("films");
+ const search=document.getElementById("search").value.toLowerCase();
+ const filtered=movies.filter(movie=>(currentCategory==="Tous"||movie.category===currentCategory)&&movie.title.toLowerCase().includes(search));
+ container.innerHTML="";
+ if(filtered.length===0){container.innerHTML='<div class="empty">Aucun film trouvé dans cette catégorie.</div>';return;}
+ filtered.forEach(movie=>{
+  const card=document.createElement("div");card.className="film";
+  const img=document.createElement("img");img.src=movie.poster;img.alt=movie.title+" affiche";img.loading="lazy";
+  img.onerror=()=>{img.alt="Affiche indisponible";};
+  const info=document.createElement("div");info.className="info";
+  const title=document.createElement("h3");title.textContent=movie.title;
+  const category=document.createElement("div");category.className="category";category.textContent=movie.category+" • "+movie.year;
+  const button=document.createElement("button");button.textContent="Voir les détails";button.onclick=()=>openModal(movie);
+  info.append(title,category,button);card.append(img,info);container.appendChild(card);
  });
 }
-function openFilm(f){
- document.getElementById("detailTitle").textContent=f.t;
- document.getElementById("detailMeta").textContent=`${f.y} · ${f.c} · ${f.g} · Réalisateur : ${f.d}`;
- document.getElementById("detailSynopsis").textContent=f.s;
- document.getElementById("detailCast").textContent=`Acteurs : ${f.a}`;
- const area=document.getElementById("platforms");area.innerHTML="";
- const links=[["Netflix","https://www.netflix.com/search?q="],["YouTube","https://www.youtube.com/results?search_query="],["Prime Video","https://www.primevideo.com/search/ref=atv_nb_sr?phrase="],["Disney+","https://www.disneyplus.com/search/"],["Apple TV","https://tv.apple.com/search?term="],["Bande-annonce","https://www.youtube.com/results?search_query="]];
- links.forEach(([name,url])=>{const a=document.createElement("a");a.textContent=name;a.href=url+encodeURIComponent(f.t);a.target="_blank";a.rel="noopener noreferrer";area.appendChild(a)});
- document.getElementById("modal").classList.add("open");
+document.querySelectorAll("nav button").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");currentCategory=button.dataset.cat;
+ document.getElementById("heading").textContent=currentCategory==="Tous"?"Tous les films":"Films "+currentCategory;
+ displayFilms();
+}));
+document.getElementById("search").addEventListener("input",displayFilms);
+function openModal(movie){
+ const details=document.getElementById("details");details.innerHTML="";
+ const title=document.createElement("h2");title.textContent=movie.title;
+ const img=document.createElement("img");img.src=movie.poster;img.alt=movie.title;
+ const description=document.createElement("p");description.textContent=movie.description;
+ const category=document.createElement("p");category.textContent=movie.category+" • "+movie.year;
+ details.append(title,img,description,category);document.getElementById("modal").style.display="flex";
 }
-function closeFilm(){document.getElementById("modal").classList.remove("open")}
-document.getElementById("close").onclick=closeFilm;
-document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeFilm()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFilm()});
-search.addEventListener("input",render);
-makeFilters();render();
+function closeModal(){document.getElementById("modal").style.display="none";}
+displayFilms();
 </script>
 </body>
 </html>
