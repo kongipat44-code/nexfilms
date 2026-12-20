@@ -6,154 +6,118 @@
 <meta name="theme-color" content="#101827">
 <title>NexFilms — Le cinéma à portée de main</title>
 <style>
-:root{--bg:#0c1424;--panel:#17243a;--muted:#b9c6d8;--pink:#e93659;--blue:#1676b9}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#17243af2;padding:17px max(18px,calc((100% - 1050px)/2));box-shadow:0 5px 20px #0004}
-.logo{font-size:clamp(25px,5vw,34px);font-weight:900;letter-spacing:-1px}
-.logo span{color:var(--pink)}
-header p{margin:7px 0 14px;color:var(--muted)}
-input{width:100%;padding:15px 17px;border:1px solid #40516b;border-radius:14px;background:#263750;color:white;font-size:16px;outline:none}
-input:focus{border-color:#fff;box-shadow:0 0 0 2px #ffffff33}
-main{max-width:1050px;margin:auto;padding:22px 18px 50px}
-h2{font-size:25px;margin:24px 0 15px}
-.hero{padding:27px 23px;margin:5px 0 27px;border-radius:24px;background:linear-gradient(125deg,#8c326d,#263f75);min-height:155px}
-.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 12px}
-.hero p{font-size:17px;line-height:1.55;color:#f0eaf5;margin:0}
-.section-note{color:var(--muted);font-size:14px;margin-top:-7px;margin-bottom:14px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
-.categories button{white-space:nowrap;border:1px solid #40516b;border-radius:25px;padding:11px 17px;background:#263750;color:#fff;font-size:15px;cursor:pointer}
-.categories button.active{background:var(--pink);border-color:var(--pink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
-.film{background:var(--panel);border:1px solid #263750;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.poster{height:205px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative}
-.poster:after{content:"NEXFILMS";position:absolute;bottom:10px;right:12px;font-size:10px;letter-spacing:2px;color:#ffffff88}
-.poster strong{font-size:25px;line-height:1.15;text-shadow:0 2px 8px #0008}
-.info{padding:15px 15px 16px;display:flex;flex-direction:column;flex:1}
-.meta{color:#f1a9bd;font-size:13px;margin-bottom:8px}
-.info h3{font-size:21px;margin:0 0 9px}
-.genre{font-size:14px;color:#9dc8ed;margin:0 0 12px}
-.info p{color:var(--muted);line-height:1.5;margin:0 0 15px;font-size:14px;flex:1}
-.detail{width:100%;padding:11px;border:0;border-radius:10px;background:#40516b;color:#fff;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:12px}
-.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.platform{min-height:43px;border:0;border-radius:10px;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 5px;text-align:center}
-.platform b{font-size:16px}
-.netflix{background:#e50914}.youtube{background:#c52222}.prime{background:#087bb8}.disney{background:#172c70}
-footer{text-align:center;color:#8394aa;padding:25px 15px;font-size:13px}
-.modal{display:none;position:fixed;inset:0;z-index:10;background:#000b;padding:18px;overflow:auto}
-.modal.show{display:flex;align-items:center;justify-content:center}
-.modal-box{width:min(600px,100%);background:#17243a;border:1px solid #40516b;border-radius:20px;overflow:hidden;max-height:92vh;overflow-y:auto}
-.modal-poster{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:30px;font-weight:bold}
-.modal-content{padding:20px}
-.modal-content p{color:var(--muted);line-height:1.6}
-.close{float:right;border:0;border-radius:50%;width:38px;height:38px;background:#ffffff22;color:white;font-size:23px;cursor:pointer}
-.modal-platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
-@media(min-width:760px){.poster{height:225px}.hero{padding:35px}}
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#f4f7fb;--muted:#aab7ca;--accent:#e50914;--line:#26364f}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 5%;background:linear-gradient(120deg,#111d31,#1b2942);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;letter-spacing:.4px}.brand span{color:#ff3440}
+header p{margin:8px 0 0;color:var(--muted)}
+main{max-width:1200px;margin:auto;padding:22px 5% 50px}
+.searchbar{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+input{flex:1;min-width:210px;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:#101b2d;color:white;font-size:15px}
+.section-title{font-size:20px;margin:24px 0 12px}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:var(--panel);color:#e9eff8;padding:9px 14px;border-radius:22px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px;margin-top:18px}
+.movie{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;transition:.2s}
+.movie:hover{transform:translateY(-4px);border-color:#607493}
+.poster{height:210px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-weight:800;font-size:19px;line-height:1.25;background:linear-gradient(145deg,#253d5e,#111827)}
+.poster small{display:block;font-size:11px;color:#d5deeb;margin-top:8px;font-weight:500}
+.movie-info{padding:11px}.movie-info strong{display:block;font-size:14px}.movie-info span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.empty{color:var(--muted);padding:25px;text-align:center;background:var(--panel);border-radius:12px}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;padding:18px;overflow:auto}
+.modal.open{display:flex;align-items:center;justify-content:center}
+.detail{width:min(720px,100%);background:#111d30;border:1px solid #344765;border-radius:16px;padding:22px;position:relative}
+.close{position:absolute;right:15px;top:12px;background:#26364f;color:white;border:0;border-radius:50%;width:35px;height:35px;font-size:20px;cursor:pointer}
+.detail h2{margin:5px 42px 8px 0;font-size:25px}.meta{color:#b9c6d8;font-size:13px;line-height:1.7}
+.synopsis{line-height:1.6;color:#e2e9f3}
+.platforms{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.platforms a{display:inline-block;text-decoration:none;color:white;background:#263b59;border:1px solid #3a5274;padding:10px 13px;border-radius:9px;font-size:13px;font-weight:bold}
+.platforms a:hover{background:var(--accent);border-color:var(--accent)}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+@media(max-width:480px){.poster{height:185px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:25px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><span>NEX</span>FILMS 🎬</div>
-  <p>Le cinéma à portée de main</p>
-  <input id="search" type="search" placeholder="Rechercher un film, un pays ou un genre..." aria-label="Rechercher un film">
+  <div class="brand">🎬 Nex<span>Films</span></div>
+  <p>Le cinéma à portée de main — découvre ton prochain film.</p>
 </header>
 <main>
-  <section class="hero">
-    <h1>Bienvenue sur NexFilms !</h1>
-    <p>Découvrez le cinéma congolais, africain et international. Choisissez une catégorie pour retrouver tous les films du genre.</p>
-  </section>
-
-  <h2>Explorer les catégories</h2>
-  <p class="section-note">Appuyez sur une catégorie pour afficher uniquement ces films.</p>
-  <nav class="categories" id="categories" aria-label="Catégories de films"></nav>
-
-  <h2 id="catalogueTitle">Notre catalogue</h2>
-  <div class="grid" id="films"></div>
+  <div class="searchbar"><input id="search" type="search" placeholder="Rechercher un film, un genre ou un pays…" aria-label="Rechercher"></div>
+  <h2 class="section-title">Explorer par catégorie</h2>
+  <div class="filters" id="filters"></div>
+  <h2 class="section-title" id="catalogueTitle">Tous les films</h2>
+  <div class="grid" id="catalogue"></div>
 </main>
-<footer>NexFilms — Les films, les histoires et les cinémas du monde.</footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <div class="modal-poster" id="modalPoster"></div>
-    <div class="modal-content">
-      <button class="close" id="closeModal" aria-label="Fermer">×</button>
-      <div class="meta" id="modalMeta"></div>
-      <h2 id="modalTitle"></h2>
-      <p id="modalGenre"></p>
-      <p id="modalSummary"></p>
-      <p id="modalExtra"></p>
-      <h3>Où chercher ce film ?</h3>
-      <div class="modal-platforms" id="modalPlatforms"></div>
-      <p class="section-note">La disponibilité dépend du pays et de l'abonnement. Le bouton ouvre la recherche officielle de la plateforme.</p>
-    </div>
+<footer>NexFilms · Catalogue de découverte. Les liens ouvrent une recherche sur les plateformes.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail">
+    <button class="close" id="close" aria-label="Fermer">×</button>
+    <h2 id="detailTitle"></h2>
+    <div class="meta" id="detailMeta"></div>
+    <p class="synopsis" id="detailSynopsis"></p>
+    <div class="meta" id="detailCast"></div>
+    <h3>Où chercher ce film ?</h3>
+    <div class="platforms" id="platforms"></div>
+    <p class="note">La présence d’un film dépend du pays, de l’abonnement et du catalogue disponible. Vérifie le résultat sur la plateforme.</p>
   </div>
 </div>
-
 <script>
-const platformList = [
-  {id:"netflix",name:"Netflix",label:"N",className:"netflix",url:t=>"https://www.netflix.com/search?q="+encodeURIComponent(t)},
-  {id:"youtube",name:"YouTube",label:"▶",className:"youtube",url:t=>"https://www.youtube.com/results?search_query="+encodeURIComponent(t+" bande annonce officielle")},
-  {id:"prime",name:"Prime Video",label:"▶",className:"prime",url:t=>"https://www.primevideo.com/search/ref=atv_nb_sr?phrase="+encodeURIComponent(t)},
-  {id:"disney",name:"Disney+",label:"✦",className:"disney",url:t=>"https://www.disneyplus.com/search/"+encodeURIComponent(t)}
-];
 const films = [
- {title:"Viva Riva!",year:2010,country:"RDC",genre:["Drame","Action","Crime","Congolais"],summary:"Un homme revient à Kinshasa avec un chargement d'essence et se retrouve entraîné dans le monde du crime, de l'argent et du pouvoir.",director:"Djo Tunda wa Munga",cast:"Patsha Bay, Manie Malone",colors:["#87365f","#263f75"]},
- {title:"Mami Wata",year:2023,country:"Nigeria",genre:["Drame","Fantastique","Africains"],summary:"Dans un village côtier, deux sœurs font face à une crise qui menace les traditions et la foi de leur communauté.",director:"C.J. Obasi",cast:"Evelyne Ily Juhen, Uzoamaka Aniunoh",colors:["#075d59","#172b40"]},
- {title:"The Woman King",year:2022,country:"États-Unis",genre:["Action","Historique","Africains"],summary:"Une générale et son régiment de guerrières défendent le royaume du Dahomey.",director:"Gina Prince-Bythewood",cast:"Viola Davis, Thuso Mbedu",colors:["#87552f","#34254c"]},
- {title:"A United Kingdom",year:2016,country:"Royaume-Uni / Botswana",genre:["Romance","Drame","Africains"],summary:"L'histoire vraie d'un amour qui fait face aux conventions et aux enjeux politiques.",director:"Amma Asante",cast:"David Oyelowo, Rosamund Pike",colors:["#126b63","#1e344d"]},
- {title:"The Lion King",year:2019,country:"États-Unis",genre:["Aventure","Famille","Animation"],summary:"Simba découvre le courage, la responsabilité et sa place dans le cycle de la vie.",director:"Jon Favreau",cast:"Donald Glover, Beyoncé",colors:["#a16a28","#49351e"]},
- {title:"The Pursuit of Happyness",year:2006,country:"États-Unis",genre:["Drame"],summary:"Un père traverse de grandes difficultés tout en se battant pour offrir un avenir meilleur à son fils.",director:"Gabriele Muccino",cast:"Will Smith, Jaden Smith",colors:["#245b91","#182744"]},
- {title:"Get Out",year:2017,country:"États-Unis",genre:["Horreur","Thriller"],summary:"Une visite chez la famille de sa petite amie prend une tournure inquiétante et révèle un secret terrifiant.",director:"Jordan Peele",cast:"Daniel Kaluuya, Allison Williams",colors:["#3c294f","#111827"]},
- {title:"A Quiet Place",year:2018,country:"États-Unis",genre:["Horreur","Thriller"],summary:"Une famille doit vivre dans le silence pour échapper à des créatures attirées par le moindre bruit.",director:"John Krasinski",cast:"Emily Blunt, John Krasinski",colors:["#45523c","#172b27"]},
- {title:"The Conjuring",year:2013,country:"États-Unis",genre:["Horreur"],summary:"Des enquêteurs spécialisés dans le paranormal aident une famille confrontée à des phénomènes inquiétants.",director:"James Wan",cast:"Vera Farmiga, Patrick Wilson",colors:["#40304d","#0d1424"]},
- {title:"Bad Boys",year:1995,country:"États-Unis",genre:["Action","Comédie"],summary:"Deux policiers de Miami enquêtent sur un vol de drogue et doivent protéger une témoin importante.",director:"Michael Bay",cast:"Will Smith, Martin Lawrence",colors:["#1d557a","#202c4a"]},
- {title:"Rush Hour",year:1998,country:"États-Unis",genre:["Action","Comédie"],summary:"Un inspecteur de Hong Kong et un policier de Los Angeles font équipe pour résoudre un enlèvement.",director:"Brett Ratner",cast:"Jackie Chan, Chris Tucker",colors:["#8a4c2e","#283b5b"]},
- {title:"Coming to America",year:1988,country:"États-Unis",genre:["Comédie","Romance"],summary:"Un prince africain part à New York pour trouver l'amour et découvrir une vie loin du palais.",director:"John Landis",cast:"Eddie Murphy, Arsenio Hall",colors:["#80512e","#4b2e55"]},
- {title:"Black Panther",year:2018,country:"États-Unis",genre:["Action","Aventure","Africains"],summary:"T'Challa revient au Wakanda et doit protéger son royaume face à un adversaire qui conteste son héritage.",director:"Ryan Coogler",cast:"Chadwick Boseman, Lupita Nyong'o",colors:["#583d76","#17243a"]},
- {title:"The Boy Who Harnessed the Wind",year:2019,country:"Malawi / Royaume-Uni",genre:["Drame","Africains"],summary:"Un jeune garçon du Malawi imagine une solution ingénieuse pour aider son village frappé par la sécheresse.",director:"Chiwetel Ejiofor",cast:"Maxwell Simba, Chiwetel Ejiofor",colors:["#92713a","#284b3d"]}
+ {t:"Mami Wata",y:2023,c:"Nigeria",g:"Drame",d:"C.J. 'Fiery' Obasi",a:"Evelyne Ily, Kelechi Udegbe",s:"Dans un village côtier, une gardienne des traditions doit faire face aux tensions qui menacent sa communauté."},
+ {t:"The Woman King",y:2022,c:"États-Unis",g:"Action",d:"Gina Prince-Bythewood",a:"Viola Davis, Thuso Mbedu",s:"Une unité de guerrières protège son royaume et affronte de puissants adversaires."},
+ {t:"Black Panther",y:2018,c:"États-Unis",g:"Action",d:"Ryan Coogler",a:"Chadwick Boseman, Lupita Nyong'o",s:"Après la mort de son père, T'Challa doit défendre le Wakanda et assumer son rôle de roi."},
+ {t:"The Beekeeper",y:2024,c:"États-Unis",g:"Action",d:"David Ayer",a:"Jason Statham, Emmy Raver-Lampman",s:"Un homme lié à une organisation secrète mène une vengeance contre un réseau criminel."},
+ {t:"A Quiet Place",y:2018,c:"États-Unis",g:"Horreur",d:"John Krasinski",a:"Emily Blunt, John Krasinski",s:"Une famille tente de survivre dans un monde où le moindre bruit attire des créatures dangereuses."},
+ {t:"Get Out",y:2017,c:"États-Unis",g:"Horreur",d:"Jordan Peele",a:"Daniel Kaluuya, Allison Williams",s:"Un jeune homme découvre d'inquiétants secrets lors d'une visite dans la famille de sa petite amie."},
+ {t:"The Conjuring",y:2013,c:"États-Unis",g:"Horreur",d:"James Wan",a:"Vera Farmiga, Patrick Wilson",s:"Deux enquêteurs spécialisés dans le paranormal viennent en aide à une famille terrorisée."},
+ {t:"Anyone But You",y:2023,c:"États-Unis",g:"Romance",d:"Will Gluck",a:"Sydney Sweeney, Glen Powell",s:"Deux personnes qui ne s'apprécient guère font semblant d'être en couple lors d'un mariage."},
+ {t:"Titanic",y:1997,c:"États-Unis",g:"Romance",d:"James Cameron",a:"Leonardo DiCaprio, Kate Winslet",s:"À bord d'un paquebot, deux jeunes gens de milieux différents vivent une histoire d'amour."},
+ {t:"The Notebook",y:2004,c:"États-Unis",g:"Romance",d:"Nick Cassavetes",a:"Ryan Gosling, Rachel McAdams",s:"Un homme raconte une histoire d'amour qui a marqué toute une vie."},
+ {t:"The Intern",y:2015,c:"États-Unis",g:"Comédie",d:"Nancy Meyers",a:"Robert De Niro, Anne Hathaway",s:"Un retraité devient stagiaire dans une entreprise de mode et noue une amitié inattendue."},
+ {t:"Home Alone",y:1990,c:"États-Unis",g:"Comédie",d:"Chris Columbus",a:"Macaulay Culkin, Joe Pesci",s:"Oublié à la maison pendant les vacances, un enfant doit se débrouiller face à deux cambrioleurs."},
+ {t:"The Pursuit of Happyness",y:2006,c:"États-Unis",g:"Drame",d:"Gabriele Muccino",a:"Will Smith, Jaden Smith",s:"Un père traverse de grandes difficultés tout en essayant de construire un avenir meilleur pour son fils."},
+ {t:"The Boy Who Harnessed the Wind",y:2019,c:"Royaume-Uni / Malawi",g:"Drame",d:"Chiwetel Ejiofor",a:"Maxwell Simba, Chiwetel Ejiofor",s:"Un adolescent du Malawi imagine une solution technique pour aider son village frappé par la sécheresse."},
+ {t:"The Adam Project",y:2022,c:"États-Unis",g:"Science-fiction",d:"Shawn Levy",a:"Ryan Reynolds, Walker Scobell",s:"Un pilote venu du futur rencontre son jeune lui-même et tente de réparer le passé."},
+ {t:"Interstellar",y:2014,c:"États-Unis",g:"Science-fiction",d:"Christopher Nolan",a:"Matthew McConaughey, Anne Hathaway",s:"Des explorateurs partent au-delà de notre système solaire à la recherche d'un avenir pour l'humanité."},
+ {t:"The Gray Man",y:2022,c:"États-Unis",g:"Thriller",d:"Anthony et Joe Russo",a:"Ryan Gosling, Chris Evans",s:"Un agent secret devient la cible d'une chasse internationale après avoir découvert des informations sensibles."},
+ {t:"Knives Out",y:2019,c:"États-Unis",g:"Thriller",d:"Rian Johnson",a:"Daniel Craig, Ana de Armas",s:"Un détective enquête sur la mort mystérieuse d'un célèbre romancier."}
 ];
-const categories=["Tous","Congolais","Africains","Action","Horreur","Comédie","Drame","Romance","Thriller","Aventure","Animation","Famille","Fantastique","Crime"];
-let active="Tous";
-const filmRoot=document.getElementById("films"), catRoot=document.getElementById("categories"), search=document.getElementById("search");
-function platformButton(p,title){return `<a class="platform ${p.className}" href="${p.url(title)}" target="_blank" rel="noopener"><b>${p.label}</b>${p.name}</a>`}
-function renderCategories(){
- catRoot.innerHTML=categories.map(c=>`<button type="button" class="${active===c?"active":""}" data-cat="${c}">${c}</button>`).join("");
- catRoot.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.cat;renderCategories();renderFilms()}));
-}
-function renderFilms(){
+const categories=["Tous","Action","Horreur","Comédie","Drame","Romance","Science-fiction","Thriller"];
+let selected="Tous";
+const filters=document.getElementById("filters"), catalogue=document.getElementById("catalogue"), search=document.getElementById("search");
+function makeFilters(){filters.innerHTML="";categories.forEach(cat=>{const b=document.createElement("button");b.className="filter"+(selected===cat?" active":"");b.textContent=cat;b.onclick=()=>{selected=cat;makeFilters();render()};filters.appendChild(b)})}
+function render(){
  const q=search.value.trim().toLowerCase();
- const filtered=films.filter(f=>(active==="Tous"||f.genre.includes(active))&&[f.title,f.country,f.year,...f.genre].join(" ").toLowerCase().includes(q));
- document.getElementById("catalogueTitle").textContent=active==="Tous"?"Notre catalogue":"Films : "+active;
- filmRoot.innerHTML=filtered.length?filtered.map((f,i)=>`
- <article class="film">
-  <div class="poster" style="--c1:${f.colors[0]};--c2:${f.colors[1]}"><strong>${f.title}</strong></div>
-  <div class="info">
-   <div class="meta">${f.country} • ${f.year}</div>
-   <h3>${f.title}</h3>
-   <div class="genre">${f.genre.filter(g=>!["Congolais","Africains"].includes(g)).join(" / ")}</div>
-   <p>${f.summary}</p>
-   <button class="detail" type="button" data-film="${films.indexOf(f)}">Voir la fiche du film</button>
-   <div class="platforms">${platformList.map(p=>platformButton(p,f.title)).join("")}</div>
-  </div>
- </article>`).join(""):`<div class="empty">Aucun film trouvé dans cette catégorie pour le moment.</div>`;
- filmRoot.querySelectorAll(".detail").forEach(b=>b.addEventListener("click",()=>openFilm(films[Number(b.dataset.film)])));
+ const found=films.filter(f=>(selected==="Tous"||f.g===selected)&&[f.t,f.g,f.c,f.d].join(" ").toLowerCase().includes(q));
+ document.getElementById("catalogueTitle").textContent=selected==="Tous"?"Tous les films":selected;
+ catalogue.innerHTML="";
+ if(!found.length){catalogue.innerHTML='<div class="empty">Aucun film trouvé. Essaie un autre mot ou une autre catégorie.</div>';return}
+ found.forEach(f=>{
+  const card=document.createElement("article");card.className="movie";card.tabIndex=0;
+  const poster=document.createElement("div");poster.className="poster";poster.innerHTML=`<div>🎞️<br>${f.t}<small>${f.y} · ${f.g}</small></div>`;
+  const info=document.createElement("div");info.className="movie-info";info.innerHTML=`<strong>${f.t}</strong><span>${f.y} · ${f.c}</span>`;
+  card.append(poster,info);card.onclick=()=>openFilm(f);card.onkeydown=e=>{if(e.key==="Enter")openFilm(f)};catalogue.appendChild(card);
+ });
 }
 function openFilm(f){
- document.getElementById("modalPoster").textContent=f.title;
- document.getElementById("modalPoster").style.background=`linear-gradient(130deg,${f.colors[0]},${f.colors[1]})`;
- document.getElementById("modalMeta").textContent=f.country+" • "+f.year;
- document.getElementById("modalTitle").textContent=f.title;
- document.getElementById("modalGenre").textContent="Genres : "+f.genre.join(", ");
- document.getElementById("modalSummary").textContent=f.summary;
- document.getElementById("modalExtra").textContent="Réalisation : "+f.director+" — Acteurs : "+f.cast;
- document.getElementById("modalPlatforms").innerHTML=platformList.map(p=>platformButton(p,f.title)).join("");
- document.getElementById("modal").classList.add("show");
+ document.getElementById("detailTitle").textContent=f.t;
+ document.getElementById("detailMeta").textContent=`${f.y} · ${f.c} · ${f.g} · Réalisateur : ${f.d}`;
+ document.getElementById("detailSynopsis").textContent=f.s;
+ document.getElementById("detailCast").textContent=`Acteurs : ${f.a}`;
+ const area=document.getElementById("platforms");area.innerHTML="";
+ const links=[["Netflix","https://www.netflix.com/search?q="],["YouTube","https://www.youtube.com/results?search_query="],["Prime Video","https://www.primevideo.com/search/ref=atv_nb_sr?phrase="],["Disney+","https://www.disneyplus.com/search/"],["Apple TV","https://tv.apple.com/search?term="],["Bande-annonce","https://www.youtube.com/results?search_query="]];
+ links.forEach(([name,url])=>{const a=document.createElement("a");a.textContent=name;a.href=url+encodeURIComponent(f.t);a.target="_blank";a.rel="noopener noreferrer";area.appendChild(a)});
+ document.getElementById("modal").classList.add("open");
 }
-document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("modal").classList.remove("show"));
-document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")});
-search.addEventListener("input",renderFilms);
-renderCategories();renderFilms();
+function closeFilm(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("close").onclick=closeFilm;
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeFilm()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFilm()});
+search.addEventListener("input",render);
+makeFilters();render();
 </script>
 </body>
 </html>
