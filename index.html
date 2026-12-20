@@ -7,33 +7,30 @@
 <title>NexFilms - Le cinéma à portée de main</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0c1424;color:white;font-family:Arial,sans-serif}
+body{margin:0;background:#0c1424;color:#fff;font-family:Arial,sans-serif}
 header{padding:20px;background:#17243a;position:sticky;top:0;z-index:5}
-.logo{font-size:30px;font-weight:bold;color:#e93659}
-.logo span{color:white}
-header p{color:#bbc6d6}
-input{width:100%;padding:15px;border-radius:12px;border:1px solid #40506b;background:#253650;color:white;font-size:16px}
-main{padding:18px;max-width:950px;margin:auto}
-.hero{padding:30px 24px;background:linear-gradient(120deg,#913b70,#234b80);border-radius:22px;margin:12px 0 35px}
-.hero h1{font-size:32px}
-.hero p{line-height:1.6;font-size:17px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:12px 0}
-.categories button{white-space:nowrap;padding:12px 17px;border:1px solid #40506b;border-radius:30px;background:#253650;color:white;font-size:15px}
-.categories button.active{background:#e93659}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.movie{background:#17243a;border-radius:15px;overflow:hidden}
-.poster{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:23px;font-weight:bold;background:linear-gradient(140deg,#87456b,#243d75)}
-.green{background:linear-gradient(140deg,#236c63,#17243a)}
-.gold{background:linear-gradient(140deg,#92703a,#422d55)}
-.blue{background:linear-gradient(140deg,#326c9c,#202b52)}
-.info{padding:13px}
-.info h3{margin:8px 0}
-.info p{font-size:13px;color:#bbc6d6;line-height:1.5}
+.logo{font-size:30px;font-weight:800;color:#e93659}.logo span{color:#fff}
+header p{color:#bbc6d6;margin:8px 0 16px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #40506b;background:#253650;color:#fff;font-size:16px}
+main{padding:18px;max-width:1000px;margin:auto}
+.hero{padding:28px 24px;background:linear-gradient(120deg,#913b70,#234b80);border-radius:22px;margin:12px 0 30px}
+.hero h1{font-size:30px;margin-top:0}.hero p{line-height:1.6}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:10px 0 18px}
+.categories button{white-space:nowrap;padding:12px 17px;border:1px solid #40506b;border-radius:30px;background:#253650;color:#fff;font-size:15px}
+.categories button.active{background:#e93659;border-color:#e93659}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.movie{background:#17243a;border-radius:15px;overflow:hidden;min-width:0}
+.poster{height:175px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:22px;font-weight:bold;background:linear-gradient(140deg,#87456b,#243d75)}
+.green{background:linear-gradient(140deg,#236c63,#17243a)}.gold{background:linear-gradient(140deg,#92703a,#422d55)}.blue{background:linear-gradient(140deg,#326c9c,#202b52)}
+.info{padding:13px}.info h3{margin:8px 0}.info p{font-size:13px;color:#bbc6d6;line-height:1.5}
 .tag{font-size:12px;color:#ffb5c6}
-.movie button{width:100%;padding:11px;border:0;border-radius:8px;background:#e93659;color:white;margin-top:8px;font-weight:bold}
-.empty{text-align:center;padding:30px;color:#bbc6d6}
-footer{text-align:center;padding:30px;color:#9caabd}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.platforms a{display:block;text-align:center;text-decoration:none;padding:10px 5px;border-radius:8px;background:#293a55;color:white;font-size:12px;font-weight:bold}
+.platforms a.netflix{background:#e50914}.platforms a.prime{background:#146eb4}.platforms a.youtube{background:#c4302b}.platforms a.guide{background:#43516a}
+.note{font-size:12px;color:#aebbd0;line-height:1.5;margin-top:10px}
+.empty{text-align:center;padding:28px;color:#bbc6d6}
+footer{text-align:center;padding:30px;color:#9caabd;font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.poster{height:220px}}
 </style>
 </head>
 <body>
@@ -45,19 +42,16 @@ footer{text-align:center;padding:30px;color:#9caabd}
 <main>
 <section class="hero">
 <h1>Bienvenue sur NexFilms !</h1>
-<p>Découvrez le meilleur du cinéma congolais, africain et international. Explorez des histoires et des aventures extraordinaires.</p>
+<p>Découvrez le cinéma congolais, africain et international. Trouvez les bandes-annonces et les plateformes où rechercher vos films préférés.</p>
 </section>
 <h2>Explorer les catégories</h2>
 <div class="categories" id="categories"></div>
 <h2>Notre catalogue</h2>
 <div class="grid" id="catalogue"></div>
 <div id="empty"></div>
+<p class="note">Les boutons ouvrent les plateformes ou leurs pages de recherche. La disponibilité, le prix et le catalogue peuvent varier selon le pays et l'abonnement. NexFilms ne diffuse ni n'héberge les films.</p>
 </main>
-<footer>
-<strong>NEXFILMS 🎬</strong>
-<p>Le cinéma congolais, africain et international.</p>
-<p>© 2026 NexFilms</p>
-</footer>
+<footer><strong>NEXFILMS 🎬</strong><p>Le cinéma congolais, africain et international.</p><p>© 2026 NexFilms</p></footer>
 <script>
 const films=[
 {title:"Viva Riva!",year:2010,category:"Congolais",genre:"Drame / Crime",desc:"Une histoire de pouvoir, d'argent et de passion dans les rues de Kinshasa.",color:""},
@@ -72,19 +66,22 @@ const films=[
 ];
 const cats=["Tous","Congolais","Africains","Action","Romance","Drame"];
 let active="Tous";
-function setCategory(c){
-active=c;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("active",b.textContent===c));
-render();
-}
+function setCategory(c){active=c;document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("active",b.textContent===c));render();}
+function searchUrl(base,title){return base+encodeURIComponent(title);}
 function render(){
-const query=document.getElementById("search").value.toLowerCase();
-const list=films.filter(f=>(active==="Tous"||f.category===active||f.genre.toLowerCase().includes(active.toLowerCase()))&&(f.title.toLowerCase().includes(query)||f.desc.toLowerCase().includes(query)));
-document.getElementById("catalogue").innerHTML=list.map(f=>`<article class="movie"><div class="poster ${f.color}">${f.title}</div><div class="info"><div class="tag">${f.category} • ${f.year}</div><h3>${f.title}</h3><p>${f.genre}</p><p>${f.desc}</p><button onclick="trailer('${encodeURIComponent(f.title)}')">Voir la bande-annonce</button><button onclick="watch('${encodeURIComponent(f.title)}')">Trouver où regarder</button></div></article>`).join("");
-document.getElementById("empty").innerHTML=list.length?"":"<p class='empty'>Aucun film trouvé.</p>";
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=films.filter(f=>(active==="Tous"||f.category===active||f.genre.toLowerCase().includes(active.toLowerCase()))&&(f.title.toLowerCase().includes(q)||f.desc.toLowerCase().includes(q)));
+ document.getElementById("catalogue").innerHTML=list.map(f=>`<article class="movie">
+ <div class="poster ${f.color}">${f.title}</div><div class="info">
+ <div class="tag">${f.category} • ${f.year}</div><h3>${f.title}</h3><p>${f.genre}</p><p>${f.desc}</p>
+ <div class="platforms">
+ <a class="netflix" target="_blank" rel="noopener" href="${searchUrl('https://www.netflix.com/search?q=',f.title)}">Netflix</a>
+ <a class="prime" target="_blank" rel="noopener" href="${searchUrl('https://www.primevideo.com/search/ref=atv_nb_sr?phrase=',f.title)}">Prime Video</a>
+ <a class="youtube" target="_blank" rel="noopener" href="${searchUrl('https://www.youtube.com/results?search_query=',f.title+' bande annonce')}">Bande-annonce</a>
+ <a class="guide" target="_blank" rel="noopener" href="${searchUrl('https://www.justwatch.com/cd/recherche?q=',f.title)}">Où regarder ?</a>
+ </div></div></article>`).join("");
+ document.getElementById("empty").innerHTML=list.length?"":"<p class='empty'>Aucun film trouvé.</p>";
 }
-function trailer(title){window.open("https://www.youtube.com/results?search_query="+title+"+official+trailer","_blank");}
-function watch(title){window.open("https://www.justwatch.com/fr/recherche?q="+title,"_blank");}
 document.getElementById("categories").innerHTML=cats.map(c=>`<button class="${c==="Tous"?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
 render();
 </script>
